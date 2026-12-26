@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <title>GSCMCPExit — Offline Google Search Console MCP Config Auditor &amp; API Migration Helper</title>
+  <meta name="description" content="John Mueller confirmed Google's searchconsole.googleapis.com/mcp endpoint is unofficial and will be taken down. Audit your mcp.json configs 100% offline and migrate to the official Search Console API (scope: generativeAi) or local MCP wrappers.">
+  <link rel="canonical" href="https://tlf2232003-lgtm.github.io/gsc-mcp-exit/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="GSCMCPExit — Offline Google Search Console MCP Config Auditor &amp; API Migration Helper">
+  <meta property="og:description" content="John Mueller confirmed Google's searchconsole.googleapis.com/mcp endpoint is unofficial and will be taken down. Audit your mcp.json configs 100% offline and migrate to the official Search Console API (scope: generativeAi) or local MCP wrappers.">
+  <meta property="og:url" content="https://tlf2232003-lgtm.github.io/gsc-mcp-exit/">
+  <meta property="og:image" content="https://tlf2232003-lgtm.github.io/gsc-mcp-exit/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GSCMCPExit — Offline Google Search Console MCP Config Auditor &amp; API Migration Helper">
+  <meta name="twitter:description" content="John Mueller confirmed Google's searchconsole.googleapis.com/mcp endpoint is unofficial and will be taken down. Audit your mcp.json configs 100% offline and migrate to the official Search Console API (scope: generativeAi) or local MCP wrappers.">
+  <meta name="twitter:image" content="https://tlf2232003-lgtm.github.io/gsc-mcp-exit/assets/og-image.png">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "GSCMCPExit",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web Browser (100% Offline)",
+    "url": "https://tlf2232003-lgtm.github.io/gsc-mcp-exit/",
+    "description": "100% offline auditor for MCP configs targeting the unofficial searchconsole.googleapis.com/mcp endpoint, with official Search Console API scope='generativeAi' payload generation and neutral listing of existing local MCP wrappers.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Has searchconsole.googleapis.com/mcp already been taken down?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A December 25, 2026 check found it still responding with the read-only query and sites_list tools roughly 19.5 hours after John Mueller's December 24 warning ('not an official MCP server yet' / 'will be taken down', with no takedown date given). He recommended using the standard Search Console API for long-term integrations."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is generativeAi an OAuth scope or an API request parameter?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In Google's December 9, 2026 Search Console API update, scope='generativeAi' is a request parameter (not an OAuth scope) that returns clicks, impressions, and CTR for AI Overviews and AI Mode. It has no average position or query-level breakdown, and history starts May 18, 2026."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do local Search Console MCP wrappers already exist?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes — open-source local wrappers backed by the official Search Console API already exist, including mcp-gsc, suganthan-gsc-mcp, chrishart0/searchconsole-mcp, and @sonnivasquez/gsc-mcp."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <span>GSCMCPExit</span>
+        <span class="brand-badge">100% OFFLINE</span>
+      </div>
+      <div class="pill-row">
+        <span class="pill ok">CSP connect-src 'none'</span>
+        <span class="pill">Zero Upload • Zero Affiliates</span>
+        <span class="pill" id="proStatusBadge">Free Tier</span>
+      </div>
+    </header>
+
+    <div class="notice-banner">
+      <strong>Status Clarity (Dec 24–25, 2026):</strong> John Mueller noted <code>searchconsole.googleapis.com/mcp</code> is <em>"not an official MCP server yet"</em> and <em>"will be taken down"</em> (no takedown date announced; a Dec 25 check still saw read-only <code>query</code> &amp; <code>sites_list</code> responding). For long-term integrations, move to the standard <strong>Search Console API</strong> or an existing local API-backed MCP wrapper.
+    </div>
+
+    <section class="hero">
+      <h1>Audit Your Unofficial Search Console MCP Configs &amp; Migrate Offline</h1>
+      <p class="lead">
+        Google's hosted Search Console MCP endpoint (<code>searchconsole.googleapis.com/mcp</code>) is unofficial and slated for takedown (no date announced; Dec 25 testing still saw <code>query</code> &amp; <code>sites_list</code> responding). Drop your <code>mcp.json</code> or agent configs locally to flag unofficial endpoint references, map calls to the official Search Console API (<code>scope: "generativeAi"</code> request parameter, not an OAuth scope), and compare existing local MCP wrappers — <strong>zero upload</strong>.
+      </p>
+    </section>
+
+    <section class="timeline-grid">
+      <div class="card">
+        <div class="stat-date">2026-05-18</div>
+        <h3>GenAI History Floor</h3>
+        <div class="stat-sub">Search Console generative AI data (AI Overviews / AI Mode) begins <strong>2026-05-18</strong> — clicks, impressions &amp; CTR only (no avg position or query breakdown).</div>
+      </div>
+      <div class="card">
+        <div class="stat-date">2026-12-09</div>
+        <h3>Official API Update</h3>
+        <div class="stat-sub">Standard Search Console API added request parameter <code>scope: "generativeAi"</code> (<strong>not</strong> an OAuth scope).</div>
+      </div>
+      <div class="card">
+        <div class="stat-date">2026-12-24</div>
+        <h3>Takedown Warning</h3>
+        <div class="stat-sub">John Mueller warned <code>searchconsole.googleapis.com/mcp</code> is not official yet and will be taken down (no date announced; Dec 25 check still saw <code>query</code> &amp; <code>sites_list</code>).</div>
+      </div>
+      <div class="card">
+        <div class="stat-date">4+ Local MCPs</div>
+        <h3>Existing Wrappers</h3>
+        <div class="stat-sub">Local Search Console API MCP servers already exist: <code>mcp-gsc</code>, <code>suganthan-gsc-mcp</code>, <code>chrishart0/searchconsole-mcp</code>, <code>@sonnivasquez/gsc-mcp</code>.</div>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>1. Scan Local MCP Configs &amp; Scripts (Zero Upload)</h2>
+        <div class="dropzone" id="dropzone">
+          <strong>Drop claude_desktop_config.json, mcp.json, .py/.ts/.js scripts, or repo .zip here</strong>
+          <div class="muted" style="margin-top:4px;">Or click to pick local files — processed strictly inside your browser</div>
+          <input type="file" id="fileInput" multiple style="display:none;">
+        </div>
+        <div class="muted" id="loadedFiles" style="margin-bottom:10px;"></div>
+
+        <label for="workspaceName">Workspace / Client Name</label>
+        <input type="text" id="workspaceName" value="seo-ai-overview-report">
+
+        <label for="pasteInput">Or paste mcp.json / query script directly</label>
+        <textarea id="pasteInput" placeholder="Paste claude_desktop_config.json, mcp.json, or Python/JS query code..."></textarea>
+
+        <div class="btn-row">
+          <button type="button" class="primary" id="runAuditBtn">Run Offline Audit</button>
+          <button type="button" id="addPortfolioBtn">Add Workspace to Portfolio</button>
+          <button type="button" id="clearFilesBtn">Clear</button>
+        </div>
+
+        <div style="margin-top:14px;">
+          <span class="muted">Synthetic 1-click test samples:</span>
+          <div class="btn-row">
+            <button type="button" data-sample="claudeMcp">Sample: Claude Desktop Unofficial MCP</button>
+            <button type="button" data-sample="genAiScript">Sample: GENERATIVE_AI Schema Mix-up</button>
+            <button type="button" data-sample="localWrapper">Sample: Clean Local API Wrapper</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2. Official Search Console API <code>generativeAi</code> Payload Builder</h2>
+        <label for="siteUrlInput">Verified Property URL</label>
+        <input type="text" id="siteUrlInput" value="https://example.com/">
+
+        <label for="startDateInput">Start Date (History begins 2026-05-18)</label>
+        <input type="date" id="startDateInput" value="2026-05-18">
+
+        <label for="endDateInput">End Date</label>
+        <input type="date" id="endDateInput" value="2026-12-26">
+
+        <label for="dimSelect">Allowed Dimensions (no 'query' breakdown in generativeAi)</label>
+        <select id="dimSelect">
+          <option value="date">["date"]</option>
+          <option value="page">["page"]</option>
+          <option value="date_page" selected>["date", "page"]</option>
+          <option value="country">["country"]</option>
+          <option value="device">["device"]</option>
+        </select>
+
+        <div class="muted" id="dateFloorWarn" style="margin:8px 0;"></div>
+        <pre id="payloadPreview"></pre>
+        <div class="btn-row">
+          <button type="button" id="copyPayloadBtn">Copy Official API Payload</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" style="margin-bottom:22px;">
+      <h2>3. Offline Audit Findings</h2>
+      <div class="kpi-row">
+        <div class="kpi"><div class="kpi-label">Local Files Scanned</div><div class="kpi-val" id="kpiFiles">0</div></div>
+        <div class="kpi"><div class="kpi-label">High-Priority Items</div><div class="kpi-val sev-high" id="kpiHigh">0</div></div>
+        <div class="kpi"><div class="kpi-label">Medium Items</div><div class="kpi-val sev-med" id="kpiMed">0</div></div>
+        <div class="kpi"><div class="kpi-label">Endpoint Status</div><div class="kpi-val sev-info" id="kpiEndpoint" style="font-size:0.95rem;">—</div></div>
+      </div>
+
+      <table>
+        <thead>
+          <tr><th>Priority</th><th>Area &amp; Refs</th><th>Finding</th><th>Recommended Migration Step</th></tr>
+        </thead>
+        <tbody id="findingsBody"></tbody>
+      </table>
+
+      <div class="btn-row">
+        <button type="button" id="exportFreeCsvBtn">Export Free CSV (Top 5 Findings)</button>
+        <button type="button" class="primary" id="exportProCsvBtn">Pro: Export Full Portfolio CSV</button>
+        <button type="button" id="exportMdBtn">Pro: Migration Brief (.md)</button>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>4. Existing Local Search Console MCP Wrappers (Neutral List)</h2>
+        <p class="muted">You do not have to build a Search Console MCP wrapper from scratch — these local servers wrap the official Search Console API:</p>
+        <table>
+          <thead>
+            <tr><th>Wrapper</th><th>Backing API</th><th>Migration Note</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>mcp-gsc</code></td><td>Official Search Console API</td><td>Run locally with your own GCP OAuth credentials.</td></tr>
+            <tr><td><code>suganthan-gsc-mcp</code></td><td>Official Search Console API</td><td>Local MCP wrapper; check <code>scope: "generativeAi"</code> pass-through.</td></tr>
+            <tr><td><code>chrishart0/searchconsole-mcp</code></td><td>Official Search Console API</td><td>Self-hosted local wrapper avoiding unofficial hosted endpoints.</td></tr>
+            <tr><td><code>@sonnivasquez/gsc-mcp</code></td><td>Official Search Console API</td><td>npm-runnable local MCP server backed by standard GSC API.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>5. Multi-Workspace Portfolio Tracker (Offline)</h2>
+        <table>
+          <thead>
+            <tr><th>Workspace</th><th>Endpoint</th><th>Findings</th><th>Files</th><th></th></tr>
+          </thead>
+          <tbody id="portfolioBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card pro-box" style="margin-bottom:22px;">
+      <h2>GSCMCPExit Pro Offline Bundle ($15 One-Time)</h2>
+      <p class="muted">Download <code>gscmcpexit-pro-offline-v1.zip</code> to audit unlimited agency/client MCP configs offline, export the full multi-workspace CSV matrix, and generate a team Migration Brief (<code>.md</code>).</p>
+      <div class="btn-row">
+        <a class="btn primary" id="buyProBtn" href="https://soldevtools.sell.app" target="_blank" rel="noopener noreferrer">Get Pro Offline Bundle ($15)</a>
+      </div>
+      <div id="unlockRow" style="display:flex; gap:8px; margin-top:12px; max-width:440px;">
+        <input type="text" id="proCodeInput" placeholder="Have a key? Enter GSCMCP-PRO-XXXX">
+        <button type="button" id="unlockProBtn">Unlock</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Verified Facts &amp; FAQ</h2>
+      <div class="faq-item">
+        <div class="faq-q">Does GSCMCPExit upload my MCP configs, site URLs, or credentials?</div>
+        <div class="muted">Never. The page enforces <code>Content-Security-Policy: connect-src 'none'</code>. Every config scan and payload preview runs strictly in your local browser.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What is the difference between GENERATIVE_AI in the MCP tool and generativeAi in the official API?</div>
+        <div class="muted">The unofficial MCP tool used <code>GENERATIVE_AI</code> as its scope value, whereas Google's official 2026-12-09 Search Console API update uses request parameter <code>scope: "generativeAi"</code> (not an OAuth scope). It returns clicks, impressions, and CTR for generative AI features starting 2026-05-18, with no average position or query-level breakdown.</div>
+      </div>
+    </section>
+
+    <footer>
+      <strong>GSCMCPExit</strong> — 100% Offline Search Console MCP &amp; API Migration Auditor • Strict CSP <code>connect-src 'none'</code> • Zero Upload • Zero Affiliate Links.
+    </footer>
+  </div>
+  <script src="assets/config.js"></script>
+  <script src="assets/affiliates.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
